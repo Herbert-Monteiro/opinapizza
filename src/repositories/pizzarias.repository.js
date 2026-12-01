@@ -12,7 +12,9 @@ const SELECT_COM_MEDIA = `
 
 async function buscarPorId(id) {
   const [rows] = await db.execute(`${SELECT_COM_MEDIA} WHERE p.id = ? GROUP BY p.id`, [id]);
-  return rows[0] || null;
+  if (!rows[0]) return null;
+  const { media_notas } = rows[0];
+  return { ...rows[0], media_notas: media_notas === null ? null : Number(media_notas) };
 }
 
 async function existe(id) {
