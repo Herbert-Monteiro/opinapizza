@@ -1,0 +1,630 @@
+
+/* =========================================
+   OPINAPIZZA — IDENTIDADE GASTRONÔMICA
+========================================= */
+
+:root {
+    --verde: #344b35;
+    --verde-escuro: #233629;
+    --verde-claro: #e8eee3;
+    --creme: #faf5e9;
+    --branco: #ffffff;
+    --terracota: #b95d3f;
+    --terracota-escuro: #99452f;
+    --marrom: #65452f;
+    --texto: #39352f;
+    --cinza: #817c73;
+    --dourado: #d8a84e;
+    --borda: #e9e1d3;
+    --sombra: 0 12px 35px rgba(49, 43, 32, .08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: var(--creme);
+    color: var(--texto);
+    line-height: 1.7;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+header {
+    position: relative;
+    z-index: 10;
+}
+
+.navbar {
+    background: var(--verde-escuro);
+    padding: 17px 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
+}
+
+.navbar-brand {
+    color: var(--creme) !important;
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.nav-link {
+    color: rgba(250, 245, 233, .78) !important;
+    font-weight: 600;
+    margin-left: 20px;
+    transition: .25s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #e9b96a !important;
+}
+
+
+/* MENU LATERAL MOBILE */
+@media (max-width: 991.98px) {
+    .offcanvas {
+        background-color: #344b35;
+        width: 280px !important;
+        border-left: 1px solid #52664f;
+    }
+
+    .offcanvas-title {
+        color: #faf5e9;
+        font-weight: 800;
+    }
+
+    .offcanvas .nav-link {
+        color: #faf5e9 !important;
+        opacity: 1;
+        margin: 6px 0;
+        padding: 12px 16px;
+        border-radius: 8px;
+    }
+
+    .offcanvas .nav-link:hover,
+    .offcanvas .nav-link.active {
+        color: #233629 !important;
+        background-color: #e9b96a;
+    }
+
+    .offcanvas .btn-close {
+        filter: brightness(0) invert(1);
+    }
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, .35);
+}
+
+.navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
+/* =========================================
+   APRESENTAÇÃO PRINCIPAL
+========================================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 105px 0;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(216, 168, 78, .18), transparent 28%),
+        linear-gradient(120deg, #faf5e9, #f0e6d3);
+}
+
+.hero-tag {
+    display: inline-block;
+    background: var(--verde-claro);
+    color: var(--verde);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 23px;
+}
+
+.hero h1 {
+    color: var(--verde-escuro);
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    max-width: 720px;
+}
+
+.hero p {
+    color: var(--cinza);
+    font-size: 17px;
+    max-width: 570px;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    position: relative;
+    background:
+        linear-gradient(rgba(35, 54, 41, .25), rgba(35, 54, 41, .75)),
+        url('https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1000&q=85')
+        center / cover;
+    min-height: 370px;
+    border-radius: 28px;
+    padding: 45px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    color: white;
+    box-shadow: 0 22px 45px rgba(45, 52, 35, .2);
+}
+
+.hero-image span {
+    font-size: 90px;
+    display: block;
+    margin-bottom: auto;
+}
+
+.hero-image p {
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* =========================================
+   PESQUISA
+========================================= */
+
+.search-box {
+    display: flex;
+    gap: 8px;
+    background: white;
+    padding: 8px;
+    border: 1px solid var(--borda);
+    border-radius: 15px;
+    max-width: 590px;
+    box-shadow: var(--sombra);
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 13px 15px;
+    font-size: 15px;
+    background: transparent;
+}
+
+.search-box button {
+    border: none;
+    background: var(--terracota);
+    color: white;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.search-box button:hover {
+    background: var(--terracota-escuro);
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   TÍTULOS DAS SEÇÕES
+========================================= */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section-heading span {
+    color: var(--terracota);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.section-heading h2 {
+    color: var(--verde-escuro);
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(27px, 3vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-top: 10px;
+}
+
+.section-heading p {
+    color: var(--cinza);
+    margin-top: 12px;
+}
+
+/* =========================================
+   BENEFÍCIOS
+========================================= */
+
+.benefits {
+    padding: 90px 0;
+    background: white;
+}
+
+.benefit-card {
+    height: 100%;
+    background: var(--creme);
+    padding: 32px;
+    border-radius: 20px;
+    border: 1px solid var(--borda);
+    transition: .3s;
+}
+
+.benefit-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra);
+}
+
+.benefit-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    background: #eee5d4;
+    border-radius: 17px;
+    font-size: 28px;
+    margin-bottom: 22px;
+}
+
+.benefit-card h3 {
+    color: var(--verde-escuro);
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.benefit-card p {
+    color: var(--cinza);
+    margin: 0;
+}
+
+/* =========================================
+   PIZZARIAS EM DESTAQUE
+========================================= */
+
+.featured {
+    padding: 90px 0;
+}
+
+.loading-message {
+    text-align: center;
+    padding: 35px;
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    color: var(--cinza);
+}
+
+/* Cards criados pelo JavaScript */
+
+#pizzariasDestaque .card,
+#pizzariasLista .card {
+    height: 100%;
+    background: white;
+    border: 1px solid var(--borda) !important;
+    border-radius: 20px;
+    padding: 28px !important;
+    box-shadow: var(--sombra);
+    transition: .3s;
+}
+
+#pizzariasDestaque .card:hover,
+#pizzariasLista .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(49, 43, 32, .13);
+}
+
+#pizzariasDestaque .card h3,
+#pizzariasLista .card h3 {
+    color: var(--verde-escuro);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+#pizzariasDestaque .card p,
+#pizzariasLista .card p {
+    color: var(--cinza);
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   PÁGINA DE PIZZARIAS
+========================================= */
+
+main.container.py-5 {
+    min-height: 65vh;
+}
+
+main.container.py-5 h1 {
+    color: var(--verde-escuro);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+main.container.py-5 > section:first-child p {
+    color: var(--cinza);
+}
+
+main.container.py-5 #formPesquisa {
+    background: white;
+    padding: 9px;
+    border: 1px solid var(--borda);
+    border-radius: 15px;
+    box-shadow: var(--sombra);
+}
+
+main.container.py-5 #formPesquisa input {
+    border: none;
+    box-shadow: none;
+    padding: 12px;
+}
+
+main.container.py-5 #formPesquisa button {
+    background: var(--terracota);
+    border: none;
+    border-radius: 10px;
+    padding: 11px 24px;
+    font-weight: 700;
+}
+
+main.container.py-5 #formPesquisa button:hover {
+    background: var(--terracota-escuro);
+}
+
+/* =========================================
+   FORMULÁRIO DE AVALIAÇÃO
+========================================= */
+
+#formAvaliacao {
+    color: var(--texto);
+}
+
+#formAvaliacao .form-label {
+    color: var(--verde-escuro);
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+#formAvaliacao .form-control,
+#formAvaliacao .form-select {
+    border: 1px solid var(--borda);
+    border-radius: 11px;
+    padding: 13px 15px;
+    background-color: #fffdf9;
+    color: var(--texto);
+}
+
+#formAvaliacao .form-control:focus,
+#formAvaliacao .form-select:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(52, 75, 53, .12);
+}
+
+#formAvaliacao textarea {
+    resize: vertical;
+}
+
+#formAvaliacao .alert {
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+    border: 1px solid #d5e0d1 !important;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+#formAvaliacao button[type="submit"] {
+    background: var(--terracota);
+    border: none;
+    border-radius: 11px;
+    padding: 14px;
+    font-weight: 800;
+    transition: .25s;
+}
+
+#formAvaliacao button[type="submit"]:hover {
+    background: var(--terracota-escuro);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.btn-primary-custom,
+.btn-secondary-custom {
+    display: inline-block;
+    padding: 13px 27px;
+    border-radius: 11px;
+    font-weight: 800;
+    transition: .25s;
+}
+
+.btn-primary-custom {
+    background: var(--terracota);
+    color: white;
+}
+
+.btn-primary-custom:hover {
+    background: var(--terracota-escuro);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-secondary-custom {
+    background: var(--verde);
+    color: white;
+}
+
+.btn-secondary-custom:hover {
+    background: var(--verde-escuro);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: var(--terracota);
+    border-color: var(--terracota);
+}
+
+.btn-success:hover {
+    background: var(--terracota-escuro);
+    border-color: var(--terracota-escuro);
+}
+
+/* =========================================
+   CHAMADA PARA AVALIAR
+========================================= */
+
+.review-call {
+    padding: 85px 20px;
+    background:
+        radial-gradient(circle at 90% 20%, rgba(216, 168, 78, .15), transparent 25%),
+        var(--verde-escuro);
+    color: white;
+}
+
+.review-call h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(27px, 3vw, 38px);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.review-call p {
+    color: #e0e8dc;
+    margin-bottom: 28px;
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+footer {
+    background: #19291e;
+    color: white;
+    padding: 45px 0;
+}
+
+footer h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #d4dfd1;
+}
+
+footer small {
+    color: #aebfac;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 13px 0;
+    }
+
+    .nav-link {
+        margin-left: 0;
+        padding: 10px 0;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+        letter-spacing: -1px;
+    }
+
+    .hero-image {
+        min-height: 290px;
+        margin-top: 38px;
+    }
+
+    .hero-image span {
+        font-size: 75px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+
+    .benefits,
+    .featured {
+        padding: 60px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 32px;
+    }
+
+    .review-call {
+        padding: 65px 20px;
+    }
+
+    main.container.py-5 #formPesquisa {
+        flex-direction: column;
+    }
+
+    main.container.py-5 #formPesquisa button {
+        width: 100%;
+    }
+}
