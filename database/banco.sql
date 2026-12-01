@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS avaliacoes (
   INDEX idx_avaliacoes_pizzaria_status (pizzaria_id, status)
 );
 
--- Definir junto com o membro 6 (ajustar colunas se necessário)
+
 CREATE TABLE IF NOT EXISTS administradores (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nome VARCHAR(100) NOT NULL,
