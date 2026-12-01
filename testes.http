@@ -1,0 +1,49 @@
+@url = http://localhost:3000
+
+### 1. Servidor e banco (esperado: servidor ok, banco ok)
+GET {{url}}/saude
+
+### 2. Dados da pizzaria (esperado: pizzaria id 1, media_notas null)
+GET {{url}}/pizzaria
+
+### 3. Enviar avaliação válida (esperado: 201, status pendente)
+POST {{url}}/avaliacoes
+Content-Type: application/json
+
+{ "nome_cliente": "Maria", "nota": 5, "comentario": "Muito boa!" }
+
+### 4. Enviar segunda avaliação
+POST {{url}}/avaliacoes
+Content-Type: application/json
+
+{ "nome_cliente": "João", "nota": 4, "comentario": "Gostei" }
+
+### 5. Avaliação inválida (esperado: 400 com lista de erros)
+POST {{url}}/avaliacoes
+Content-Type: application/json
+
+{ "nome_cliente": "A", "nota": 9 }
+
+### 6. Aprovadas antes de moderar (esperado: lista vazia, media null)
+GET {{url}}/pizzaria/avaliacoes
+
+### 7. Pendentes (anote os ids)
+GET {{url}}/avaliacoes/pendentes
+
+### 8. Aprovar avaliação (troque o 1 pelo id)
+PATCH {{url}}/avaliacoes/1/status
+Content-Type: application/json
+
+{ "status": "aprovada" }
+
+### 9. Aprovar a segunda
+PATCH {{url}}/avaliacoes/2/status
+Content-Type: application/json
+
+{ "status": "aprovada" }
+
+### 10. Aprovadas depois de moderar (esperado: media_notas 4.5, total 2)
+GET {{url}}/pizzaria/avaliacoes
+
+### 11. Pizzaria com a média (esperado: media_notas 4.5)
+GET {{url}}/pizzaria
