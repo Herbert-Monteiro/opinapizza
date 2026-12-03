@@ -20,47 +20,54 @@ async function buscarDados(endpoint) {
 }
 
 
-// CARREGA A PIZZARIA NA PÁGINA INICIAL
+// CARREGA AS AVALIAÇÕES RECENTES NA PÁGINA INICIAL
 async function carregarPizzaria() {
-  const container = document.getElementById('pizzariasDestaque');
+  const container = document.getElementById('avaliacoesRecentes');
 
   // Se a página não tiver essa seção, não executa
   if (!container) return;
 
-  container.textContent = 'Carregando informações da pizzaria...';
+  container.textContent = 'Carregando avaliações...';
 
   try {
-    const pizzaria = await buscarDados('/pizzaria');
+    const dados = await buscarDados('/pizzaria/avaliacoes');
 
     container.innerHTML = '';
 
-    const card = document.createElement('div');
-    card.className = 'card shadow-sm border-0 p-4';
+    if (!dados.avaliacoes || dados.avaliacoes.length === 0) {
+      container.innerHTML = `
+        <div class="col-12">
+          <div class="loading-message">
+            Ainda não existem avaliações aprovadas. Seja o primeiro a avaliar!
+          </div>
+        </div>
+      `;
+      return;
+    }
 
-    const nome = document.createElement('h3');
-    nome.textContent = pizzaria.nome;
+    dados.avaliacoes.slice(0, 3).forEach((avaliacao) => {
+      const coluna = document.createElement('div');
+      coluna.className = 'col-md-4';
 
-    const endereco = document.createElement('p');
-    endereco.textContent = `${pizzaria.endereco || ''} - ${pizzaria.bairro || ''}, ${pizzaria.cidade || ''}`;
+      const card = document.createElement('div');
+      card.className = 'card shadow-sm border-0 p-4 h-100';
 
-    const descricao = document.createElement('p');
-    descricao.textContent = pizzaria.descricao || 'Conheça esta pizzaria e compartilhe sua experiência!';
+      const nome = document.createElement('h5');
+      nome.textContent = avaliacao.nome_cliente;
 
-    const avaliacao = document.createElement('p');
-    avaliacao.textContent = pizzaria.media_notas !== null
-      ? `⭐ ${pizzaria.media_notas} / 5 (${pizzaria.total_avaliacoes} avaliações)`
-      : 'Ainda não existem avaliações aprovadas.';
+      const nota = document.createElement('p');
+      nota.textContent = `⭐ ${avaliacao.nota} / 5`;
 
-    const botao = document.createElement('a');
-    botao.href = 'avaliar.html';
-    botao.className = 'btn btn-success mt-2';
-    botao.textContent = 'Avaliar pizzaria';
+      const comentario = document.createElement('p');
+      comentario.textContent = avaliacao.comentario || 'Cliente não deixou um comentário.';
 
-    card.append(nome, endereco, descricao, avaliacao, botao);
-    container.appendChild(card);
+      card.append(nome, nota, comentario);
+      coluna.appendChild(card);
+      container.appendChild(coluna);
+    });
 
   } catch (erro) {
-    container.textContent = 'Não foi possível carregar as informações da pizzaria. Verifique se o servidor está funcionando.';
+    container.textContent = 'Não foi possível carregar as avaliações.';
   }
 }
 
