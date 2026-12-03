@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>OpinaPizza | Sua opinião faz a diferença</title>
+    <title>OpinaPizza | Naza Pizzaria</title>
 
     <!-- Bootstrap -->
     <link
@@ -19,14 +18,19 @@
 
 <body>
 
-    
+
 <!-- CABEÇALHO -->
 <header>
     <nav class="navbar navbar-expand-lg">
         <div class="container">
 
-            <a class="navbar-brand" href="index.html">
-                🍕 OpinaPizza
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <img
+                    src="public/images/logo-naza.png"
+                    alt="Logo da Naza Pizzaria"
+                    class="logo-naza"
+                >
+                <span>OpinaPizza | Naza Pizzaria</span>
             </a>
 
             <button
@@ -47,8 +51,13 @@
                 aria-labelledby="tituloMenu"
             >
                 <div class="offcanvas-header">
-                    <h5 class="offcanvas-title" id="tituloMenu">
-                        🍕 OpinaPizza
+                    <h5 class="offcanvas-title d-flex align-items-center gap-2" id="tituloMenu">
+                        <img
+                            src="public/images/logo-naza.png"
+                            alt="Logo da Naza Pizzaria"
+                            class="logo-naza"
+                        >
+                        OpinaPizza | Naza Pizzaria
                     </h5>
 
                     <button
@@ -71,10 +80,9 @@
 
                         <li class="nav-item">
                             <a class="nav-link" href="pizzarias.html">
-                                Pizzarias
+                                Naza Pizzaria
                             </a>
                         </li>
-
                         <li class="nav-item">
                             <a class="nav-link" href="avaliar.html">
                                 Avaliar
@@ -88,7 +96,6 @@
         </div>
     </nav>
 </header>
-
 
 
     <!-- APRESENTAÇÃO PRINCIPAL -->
@@ -105,38 +112,29 @@
                         </span>
 
                         <h1>
-                            Descubra boas pizzas.
-                            Compartilhe suas experiências.
+                            Avalie aqui a Naza Pizzaria.
                         </h1>
 
                         <p>
-                            Encontre opiniões de outros consumidores,
-                            conheça pizzarias e compartilhe sua experiência
-                            para ajudar outras pessoas a escolherem melhor.
+                            Conte como foi sua pizza, o atendimento e o
+                            ambiente. Sua opinião ajuda a Naza Pizzaria a
+                            melhorar a cada pedido.
                         </p>
 
-                        <!-- PESQUISA -->
-                        <form id="formPesquisa" class="search-box">
-
-                            <input
-                                type="search"
-                                id="campoPesquisa"
-                                placeholder="Qual pizzaria você procura?"
-                                aria-label="Pesquisar pizzaria"
-                            >
-
-                            <button type="submit">
-                                Pesquisar
-                            </button>
-
-                        </form>
+                        <a href="avaliar.html" class="btn-primary-custom">
+                            Avaliar agora
+                        </a>
 
                     </div>
 
                     <div class="col-lg-5 text-center">
 
                         <div class="hero-image">
-                            <span>🍕</span>
+                            <img
+                                src="public/images/logo-naza.png"
+                                alt="Logo da Naza Pizzaria"
+                                class="hero-logo"
+                            >
                             <p>Uma boa pizza merece uma boa avaliação!</p>
                         </div>
 
@@ -147,35 +145,24 @@
         </section>
 
 
-        <!-- BENEFÍCIOS -->
+        <!-- COMO FUNCIONA -->
         <section class="benefits">
             <div class="container">
 
                 <div class="section-heading">
                     <span>COMO FUNCIONA</span>
-                    <h2>Escolher fica mais fácil com boas opiniões.</h2>
+                    <h2>Avaliar leva menos de um minuto.</h2>
                 </div>
 
                 <div class="row g-4">
 
                     <div class="col-md-4">
                         <article class="benefit-card">
-                            <div class="benefit-icon">🔎</div>
-                            <h3>Encontre pizzarias</h3>
-                            <p>
-                                Pesquise estabelecimentos e conheça
-                                as avaliações disponíveis.
-                            </p>
-                        </article>
-                    </div>
-
-                    <div class="col-md-4">
-                        <article class="benefit-card">
                             <div class="benefit-icon">⭐</div>
-                            <h3>Consulte opiniões</h3>
+                            <h3>Dê sua nota</h3>
                             <p>
-                                Veja as notas e os comentários
-                                publicados por outros consumidores.
+                                Escolha de 1 a 5 estrelas para
+                                a sua experiência na Naza Pizzaria.
                             </p>
                         </article>
                     </div>
@@ -183,10 +170,21 @@
                     <div class="col-md-4">
                         <article class="benefit-card">
                             <div class="benefit-icon">💬</div>
-                            <h3>Compartilhe sua experiência</h3>
+                            <h3>Conte como foi</h3>
                             <p>
-                                Avalie sua experiência e ajude
-                                outras pessoas a escolherem.
+                                Escreva um comentário sobre o sabor,
+                                o atendimento ou a entrega.
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="benefit-card">
+                            <div class="benefit-icon">📩</div>
+                            <h3>Envie sua opinião</h3>
+                            <p>
+                                Sua avaliação chega direto
+                                para a equipe da Naza Pizzaria.
                             </p>
                         </article>
                     </div>
@@ -196,33 +194,27 @@
         </section>
 
 
-        <!-- PIZZARIAS EM DESTAQUE -->
+        <!-- AVALIAÇÕES RECENTES -->
         <section class="featured">
             <div class="container">
 
                 <div class="section-heading">
-                    <span>DESCUBRA</span>
-                    <h2>Pizzarias em destaque</h2>
+                    <span>O QUE DIZEM</span>
+                    <h2>Avaliações recentes</h2>
                     <p>
-                        Conheça os estabelecimentos disponíveis
-                        no OpinaPizza.
+                        Veja o que outros clientes acharam
+                        da Naza Pizzaria.
                     </p>
                 </div>
 
-                <div id="pizzariasDestaque" class="row g-4">
+                <div id="avaliacoesRecentes" class="row g-4">
 
                     <div class="col-12">
                         <div class="loading-message">
-                            As pizzarias serão carregadas aqui.
+                            As avaliações serão carregadas aqui.
                         </div>
                     </div>
 
-                </div>
-
-                <div class="text-center mt-4">
-                    <a href="pizzarias.html" class="btn-secondary-custom">
-                        Ver todas as pizzarias
-                    </a>
                 </div>
 
             </div>
@@ -233,11 +225,11 @@
         <section class="review-call">
             <div class="container text-center">
 
-                <h2>Já experimentou uma pizza incrível?</h2>
+                <h2>Gostou da sua pizza?</h2>
 
                 <p>
-                    Compartilhe sua experiência e ajude outras pessoas
-                    a descobrirem boas pizzarias.
+                    Deixe sua avaliação e ajude a Naza Pizzaria
+                    a continuar servindo pizzas incríveis.
                 </p>
 
                 <a href="avaliar.html" class="btn-primary-custom">
@@ -257,7 +249,7 @@
             <h3>🍕 OpinaPizza</h3>
 
             <p>
-                Sua opinião ajuda todo mundo a escolher melhor.
+                Avaliações da Naza Pizzaria.
             </p>
 
             <small>

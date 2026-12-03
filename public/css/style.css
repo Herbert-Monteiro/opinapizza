@@ -628,3 +628,23 @@ footer small {
         width: 100%;
     }
 }
+
+/* LOGO DA NAZA PIZZARIA */
+.logo-naza {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 50%;
+    background-color: #ffffff;
+}
+
+/* LOGO DA NAZA NA APRESENTAÇÃO PRINCIPAL */
+.hero-logo {
+    width: 220px;
+    height: 220px;
+    object-fit: contain;
+    border-radius: 50%;
+    background-color: #ffffff;
+    padding: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
