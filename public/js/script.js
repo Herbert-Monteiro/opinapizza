@@ -1,6 +1,8 @@
 
 // ENDEREÇO DA API
-const API_URL = 'http://localhost:3000';
+// Aberta pelo servidor (http://...): a API está no mesmo endereço.
+// Aberta direto do disco (file://): usa o servidor local.
+const API_URL = window.location.protocol === 'file:' ? 'http://localhost:3000' : '';
 
 // Busca informações da API
 async function buscarDados(endpoint) {
@@ -137,7 +139,7 @@ async function carregarPizzarias() {
 
     const avaliacao = document.createElement('p');
     avaliacao.textContent = pizzaria.media_notas !== null
-      ? `⭐ ${pizzaria.media_notas} / 5 (${pizzaria.total_avaliacoes} avaliações)`
+      ? `⭐ ${pizzaria.media_notas} / 5 (${pizzaria.total_avaliacoes} ${pizzaria.total_avaliacoes === 1 ? 'avaliação' : 'avaliações'})`
       : 'Ainda não existem avaliações aprovadas.';
 
     const botao = document.createElement('a');

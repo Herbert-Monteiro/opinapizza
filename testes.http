@@ -1,4 +1,6 @@
 @url = http://localhost:3000
+# Antes: crie o admin com  npm run criar-admin -- "Seu Nome" admin@naza.com "sua-senha-forte"
+# e troque o e-mail/senha do teste 7 pelos que você usou.
 
 ### 1. Servidor e banco (esperado: servidor ok, banco ok)
 GET {{url}}/saude
@@ -24,26 +26,61 @@ Content-Type: application/json
 
 { "nome_cliente": "A", "nota": 9 }
 
-### 6. Aprovadas antes de moderar (esperado: lista vazia, media null)
-GET {{url}}/pizzaria/avaliacoes
-
-### 7. Pendentes (anote os ids)
+### 6. SEGURANÇA: pendentes SEM login (esperado: 401)
 GET {{url}}/avaliacoes/pendentes
 
-### 8. Aprovar avaliação (troque o 1 pelo id)
+### 6b. SEGURANÇA: aprovar SEM login (esperado: 401)
 PATCH {{url}}/avaliacoes/1/status
 Content-Type: application/json
 
 { "status": "aprovada" }
 
-### 9. Aprovar a segunda
-PATCH {{url}}/avaliacoes/2/status
+### 6c. SEGURANÇA: senha errada (esperado: 401 "E-mail ou senha incorretos")
+POST {{url}}/admin/login
+Content-Type: application/json
+
+{ "email": "admin@naza.com", "senha": "senha-errada" }
+
+### 7. Login do administrador (esperado: 200 com token)
+# @name login
+POST {{url}}/admin/login
+Content-Type: application/json
+
+{ "email": "admin@naza.com", "senha": "sua-senha-forte" }
+
+###
+@token = {{login.response.body.token}}
+
+### 8. Aprovadas antes de moderar (esperado: lista vazia, media null)
+GET {{url}}/pizzaria/avaliacoes
+
+### 9. Pendentes COM login (anote os ids)
+GET {{url}}/avaliacoes/pendentes
+Authorization: Bearer {{token}}
+
+### 10. Aprovar avaliação (troque o 1 pelo id)
+PATCH {{url}}/avaliacoes/1/status
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 { "status": "aprovada" }
 
-### 10. Aprovadas depois de moderar (esperado: media_notas 4.5, total 2)
+### 11. Aprovar a segunda
+PATCH {{url}}/avaliacoes/2/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "status": "aprovada" }
+
+### 12. Rejeitar avaliação inexistente (esperado: 404)
+PATCH {{url}}/avaliacoes/999/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "status": "rejeitada" }
+
+### 13. Aprovadas depois de moderar (esperado: media_notas 4.5, total 2)
 GET {{url}}/pizzaria/avaliacoes
 
-### 11. Pizzaria com a média (esperado: media_notas 4.5)
+### 14. Pizzaria com a média (esperado: media_notas 4.5)
 GET {{url}}/pizzaria
