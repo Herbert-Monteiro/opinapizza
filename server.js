@@ -5,6 +5,12 @@ const { criarPizzariaPadrao } = require('./src/config/seed');
 const PORT = process.env.PORT || 3000;
 
 async function iniciar() {
+  if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+    console.error('Defina JWT_SECRET no .env com pelo menos 32 caracteres aleatórios.');
+    console.error('Gere um com: node -e "console.log(require(\'crypto\').randomBytes(48).toString(\'hex\'))"');
+    process.exit(1);
+  }
+
   try {
     await criarPizzariaPadrao();
     console.log('Pizzaria padrão verificada (id 1)');
